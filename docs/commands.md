@@ -29,10 +29,14 @@ python -m dotwright cast ../../works/firefighter.py
 python -m dotwright style little --ask "빵집 주인"
 ```
 
-파티클 여덟 가지를 그린다.
+파티클 여덟 가지와, 검궤적, 트레일, 바람 같은 지나간 자리 여덟 가지를 그린다.
 
 ```bash
 python -m dotwright draw ../../works/particles.py
+```
+
+```bash
+python -m dotwright draw ../../works/trails.py
 ```
 
 데모 게임은 `games` 폴더에서 다시 묶는다. 결과는 HTML 파일 하나다.

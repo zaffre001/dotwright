@@ -36,7 +36,7 @@ description: 어떤 주제든, 말이든 사진이든 손그림이든 게임 화
 | 인물, 짐승, 물건 | **찍기**. 도트를 글자로 하나하나 놓는다. 원이나 네모를 그리는 함수를 쓰지 않는다 | [references/figures.md](references/figures.md) |
 | 같은 그림체의 여러 인물 | **그림체**. 표본을 재서 저장하고, 새 인물마다 지시서를 뽑고 견준다 | [references/style.md](references/style.md) |
 | 한 인물의 여러 방향과 동작 | **시트**. 부품을 찍고 틀이 옮긴다. 겹친 곳의 그늘도 틀이 넣는다 | figures.md의 "캐릭터 시트" |
-| 폭발, 물보라, 불꽃, 낙엽 | **파티클**. 조각을 나이 순서로 찍고 `Burst`로 흩는다. 게임에는 `frames(fps)`로 낱장을 뽑아 넣는다 | [references/motion.md](references/motion.md)의 "파티클" |
+| 폭발, 물보라, 불꽃, 낙엽, 검궤적, 트레일, 바람 | **파티클**. 조각은 나이 순서로 찍어 `Burst`로 흩고, 지나간 자리는 `Trail`로 쓴다. 게임에는 `frames(fps)`로 낱장을 뽑아 넣는다 | [references/motion.md](references/motion.md)의 "파티클" |
 | 움직이는 그림 | 멈춘 한 장을 먼저 맺고, 주인공, 곁, 둘레 셋만 움직인다 | [references/motion.md](references/motion.md) |
 | 옆에서 본 풍경과 건물 | **면**. 큰 면의 수를 먼저 정하고 뒤에서 앞으로 겹친다 | [references/backgrounds.md](references/backgrounds.md) |
 | 방 안, 위에서 본 지도, 모서리에서 본 건물 | **시점**. 자리를 (오른쪽, 안쪽, 위)로 적으면 엔진이 도트로 옮긴다. 원근을 눈대중으로 맞추지 않는다 | [references/space.md](references/space.md) |
