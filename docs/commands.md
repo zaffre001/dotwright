@@ -23,6 +23,24 @@ python -m dotwright draw ../../works/night_stall.py
 python -m dotwright cast ../../works/firefighter.py
 ```
 
+그림체를 저장하고, 그 그림체로 새 인물을 그리는 지시서를 뽑는다.
+
+```bash
+python -m dotwright style little --ask "빵집 주인"
+```
+
+파티클 여덟 가지를 그린다.
+
+```bash
+python -m dotwright draw ../../works/particles.py
+```
+
+데모 게임은 `games` 폴더에서 다시 묶는다. 결과는 HTML 파일 하나다.
+
+```bash
+python ../../games/clocking_out/build.py
+```
+
 전체 검사도 같은 `skills/dotwright` 폴더에서 돌린다.
 
 ```bash
@@ -36,5 +54,8 @@ python run_tests.py
 | `skills/dotwright/dotwright` | 엔진. 찍기, 시트, 면, 시점, 빛, 움직임, 날씨, 무대, 창, 소리, 영상 |
 | `skills/dotwright/references` | 받은 그림 읽기, 인물, 움직임, 배경, 시점과 구도, 빛과 채색, 잡픽셀, 엔진 안내 |
 | `skills/dotwright/starts` | 베껴서 시작하는 첫 화면 |
+| `skills/dotwright/styles` | 처음부터 든 그림체 셋. 표본 그림과 잰 숫자, 지킬 것과 하지 않을 것 |
+| `games` | 데모 게임 셋. `rules.js`가 규칙, `screen.js`가 화면, `build.py`가 그림을 묶는다. `play.js`와 `pack.py`는 함께 쓴다 |
+| `docs/subagent-brief.ko.md` | 하위 에이전트에게 그림을 맡기는 지시서 |
 | `works` | 완성된 그림의 코드. 새로 그린 해녀, 라면, 할머니, 달팽이, 소방관, 포장마차, 부두, 벤치와 시점 장면 여섯에는 줄이기 계획(`BRIEF`)이 있다 |
 | `docs/coverage.md` | pixelcore와 기능 대조. 아직 없는 것도 적었다 |

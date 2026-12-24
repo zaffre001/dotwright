@@ -35,11 +35,13 @@ Here are the main features, each with a prompt you can try. There is no special 
 | Feature | Example prompt |
 |---|---|
 | **Characters, animals and objects** | "Draw a grandma blowing on a fish-shaped bun as big as her face." |
+| **One style for every character**, saved and checked | "This is the style I want. Save it, then draw a baker and a blacksmith the same way." |
 | **Sprite sheets** in four or eight directions, with idle and walk cycles | "Make a four-direction sprite sheet of a little witch, with idle and walk." |
 | **Animated loops** that tell a small story | "Draw an old man on a park bench who wraps his scarf around a snowman, then sneezes. Make it a 5-second loop." |
 | **Light and shadow** from windows, lamps, fire and the moon | "Draw a reading corner at night, lit by one small lamp." |
 | **Day to night** in a single loop, with reflections on water | "Draw a seaside village and let one day pass, from morning to night." |
 | **Weather and effects**: snow, rain, petals, embers and smoke | "Draw a food stall in a snowy alley at night, with snow falling slowly." |
+| **Particle effects** as frames for your game | "Make a small explosion with smoke, and a splash when a fish jumps." |
 | **Layout drafts** before the real drawing | "Before you draw my potion shop, please show me three layouts." |
 | **Your own sketch or photo** as a starting point | "Here is my doodle of a snail. Please turn it into pixel art and keep my proportions." |
 | **Your game's style**, read from a screenshot | "Here is a screenshot of my game. Please draw a shopkeeper who fits in." |
@@ -49,6 +51,25 @@ Here are the main features, each with a prompt you can try. There is no special 
 | **Export** to PNG, APNG, GIF, MP4, sprite sheets and parallax layers with JSON | "Export this background as separate layers for my game engine." |
 
 The skill also looks over its own work before handing it to you. It checks for stray pixels, disconnected necks, jumpy frames, loops that don't close and snowflakes that cover a face.
+
+## Keep one style for every character
+
+A game needs more than one good character. It needs all of them to look like they belong together, even when you draw the tenth one a month later. Once you settle on a style, dotwright saves it in your project and uses it for every character you ask for.
+
+![Five people drawn in three saved styles](gallery/styles@5x.png)
+
+*Each row is one saved style. The first two people in each row, and the firefighter in the top row, set the style. The others were drawn from the saved style guide and then lightly touched up.*
+
+1. **Describe a style, or show a picture.**
+   > **Prompt:** "I'd like tall, slim adults in flat colors, with no outline and no face. Please draw two people first."
+2. **Look at the samples, and save the style when you like it.**
+   > **Prompt:** "I like these. Save this style as *tall*."
+3. **Ask for anyone.**
+   > **Prompt:** "Draw a firefighter, a cook and a grandma in the *tall* style."
+
+dotwright measures your samples: proportions, outline, eyes, colors and level of detail. It also keeps the rules that numbers can't show, such as which way everyone faces. Each new character is checked against them and placed next to the samples, so you can see right away if someone stands out.
+
+Three styles are included: `little` (the default), `tall` and `pocket`. Yours are saved in a `styles` folder, so you can share them with your team like any other file.
 
 ## What you can make
 
@@ -84,7 +105,23 @@ Here are some game scenes, grouped by camera view. Every picture was drawn with 
 |---|---|
 | **Prompt:** "Make a four-direction sprite sheet of a rookie firefighter whose helmet is far too big." | **Prompt:** "Make a dialogue box for a hungry boar, with hearts, coins and a bag." |
 
-Please note that these are scenes and sprites rather than playable games. dotwright prepares the art, and your game engine takes it from there.
+### Particle effects
+
+![Eight particle effects](gallery/particles.anim.png)
+
+**Prompt:** "Make particle effects for my game: a sword hit, an explosion, a splash, a level-up, a campfire, a magic orb, falling leaves and a treasure chest."
+
+## Demo games
+
+These three small games show the art at work, each from a different camera view. Every picture, sound and tune in them was made with dotwright. Each game is a single HTML file, so you can download it and open it in your browser. They can be played in English or Korean, with a keyboard, a mouse or touch.
+
+| ![Clocking Out](gallery/clocking_out.anim.png) | ![No Address](gallery/mail.anim.png) | ![Sheep Do Not Listen](gallery/sheep.anim.png) |
+|---|---|---|
+| **[Clocking Out](games/clocking_out.html)**<br>Side view. The store has closed, and a mannequin runs home along the walls. One button is all you need. | **[No Address](games/mail.html)**<br>Top-down. A new mail carrier has letters that only say things like "To the one who is always wet." | **[Sheep Do Not Listen](games/sheep.html)**<br>Isometric. A small puzzle about sheep who have their own plans. |
+
+*Clocking Out* is an unofficial fan homage to **Nom 2 (놈투)**, the one-button mobile game that Gamevil released in 2005. It was made out of affection for a game that is hard to find today. All rights to the original game, its name and its characters belong to their owner, Com2uS Holdings (formerly Gamevil). This project is not affiliated with or endorsed by the company, and it does not include any art, music, levels or code from the original.
+
+The demo games run on a small script written for this repository. For your own game, dotwright prepares the art and your game engine takes it from there.
 
 ## Why I made it
 
@@ -111,10 +148,13 @@ A few things to know before you start:
 
 - The guides, code comments and command output are written in Korean.
 - The built-in pixel font covers Korean, digits and capital English letters.
-- Physics and in-browser playback are not included.
+- There is no physics engine. The demo games use simple rules of their own.
+- If you'd like to hand a drawing to a subagent, there is a [brief you can copy](docs/subagent-brief.md).
 
 If something doesn't work as you expect, please open an issue. Feedback is always welcome.
 
 ## License
 
 dotwright is released under the [MIT License](LICENSE). You are free to use, change and sell what you make with it, including in commercial games. If you share the code itself, please keep the license notice with it.
+
+The MIT License covers this repository only. It does not grant any rights to *Nom 2*, which belong to Com2uS Holdings.
