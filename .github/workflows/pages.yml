@@ -26,7 +26,7 @@ jobs:
             install -D "games/$game.html" "site/$game.html"
             cp "gallery/$game.anim.png" site/
           done
-          cp games/index.html gallery/logo@6x.png site/
+          cp games/index.html gallery/logo@6x.png gallery/banner@5x.png site/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
