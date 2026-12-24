@@ -41,7 +41,7 @@ Here are the main features, each with a prompt you can try. There is no special 
 | **Light and shadow** from windows, lamps, fire and the moon | "Draw a reading corner at night, lit by one small lamp." |
 | **Day to night** in a single loop, with reflections on water | "Draw a seaside village and let one day pass, from morning to night." |
 | **Weather and effects**: snow, rain, petals, embers and smoke | "Draw a food stall in a snowy alley at night, with snow falling slowly." |
-| **Particle effects** as frames for your game | "Make a small explosion with smoke, and a splash when a fish jumps." |
+| **Particle effects**, sword trails and wind, as frames for your game | "Make a small explosion with smoke, and a sword trail for a three-hit combo." |
 | **Layout drafts** before the real drawing | "Before you draw my potion shop, please show me three layouts." |
 | **Your own sketch or photo** as a starting point | "Here is my doodle of a snail. Please turn it into pixel art and keep my proportions." |
 | **Your game's style**, read from a screenshot | "Here is a screenshot of my game. Please draw a shopkeeper who fits in." |
@@ -110,6 +110,10 @@ Here are some game scenes, grouped by camera view. Every picture was drawn with 
 ![Eight particle effects](gallery/particles.anim.png)
 
 **Prompt:** "Make particle effects for my game: a sword hit, an explosion, a splash, a level-up, a campfire, a magic orb, falling leaves and a treasure chest."
+
+![Eight trail and wind effects](gallery/trails.anim.png)
+
+**Prompt:** "Add trails to my game: a three-hit sword combo, a spin attack, a dash with afterimages, a homing magic shot, a falling star, a spring breeze, a whirlwind and claw marks."
 
 ## Demo games
 
