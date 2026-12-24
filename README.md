@@ -1,121 +1,120 @@
 # dotwright
 
-이미지 모델 없이 어떤 주제든 도트 그림으로 그리게 하는 에이전트 스킬이다. 그리는 코드보다 **무엇을 남기고 버릴지 정하는 일**을 앞에 둔다.
+English | [한국어](README.ko.md)
 
-![눈 오는 밤 골목의 포장마차](gallery/night_stall.anim.png)
+**A pixel art engine and agent skill. No image model, local model or reference images needed.**
 
-| 해녀 | 양은냄비 라면 |
+Welcome, and thank you for stopping by. With dotwright, you describe a picture in your own words, and your coding agent draws it for you, one dot at a time.
+
+![An angler nodding off at the end of a pier at sunset](gallery/pier.anim.png)
+
+> **The prompt for this picture**
+> "At sunset, an angler nods off at the end of a pier, just as the float starts to move. Make it a seamless 4-second loop, 240 by 160 pixels."
+
+The original prompt was in Korean, and the picture was refined over a few rounds of feedback.
+
+## What it is
+
+dotwright comes in two parts that work together.
+
+- **The engine** is written in Python and NumPy. It takes care of camera views, light, shadow, reflections, weather, animation and export.
+- **The skill** guides your agent through each drawing: how to simplify a subject, pose a figure, place a light and check the result.
+
+| What you need | What you don't need |
 |---|---|
-| ![해녀](gallery/haenyeo@8x.png) | ![라면](gallery/ramyeon@8x.png) |
-| 숨비소리를 내쉬며 올라온 해녀가 전복을 번쩍 든다. | 한 젓가락 들었더니 면이 끝도 없이 올라온다. |
+| A coding agent that supports skills, such as Claude Code | An image model or its API key |
+| Python 3.12 or later, and NumPy | A GPU or a local model |
+| ffmpeg, only for JPEG, GIF and video | Reference images |
 
-아래는 이 저장소의 스킬만 읽은 새 에이전트가 처음 받은 주제로 그린 것이다. "할머니가 볼을 잔뜩 부풀려 얼굴만 한 붕어빵을 호호 분다."
+If you do have a photo, a sketch or a screenshot, you are welcome to use it. It just isn't required.
 
-![붕어빵 할머니](gallery/halmeoni@8x.png)
+## What it can do
 
-손그림이나 사진에서 시작할 수도 있다. 스케치는 그린 사람의 비율과 과장을 그대로 지키고, 사진은 무엇을 남기고 키울지부터 고른다. 이 달팽이도 새 에이전트가 그렸다. 왼쪽 스케치는 시험하려고 코드로 만든 손그림 흉내다.
+Here are the main features, each with a prompt you can try. There is no special syntax to learn, so please feel free to use your own words.
 
-![스케치와 그림](gallery/snail.sketch.png)
-
-방 안, 위에서 본 지도, 모서리에서 본 건물도 그린다. 자리를 (오른쪽, 안쪽, 위)로 적으면 시점이 도트로 옮긴다. 재질의 색만 정하면 창으로 든 볕과 등불, 그림자는 공간에서 계산해 몇 단계의 면으로 칠한다.
-
-![위에서 본 마을](gallery/stream_home.anim.png)
-
-"개울 하나만 건너면 집이다." 검사는 나무 뒤로 지나가 문으로 들어간다.
-
-| 방 | 옥탑 |
+| Feature | Example prompt |
 |---|---|
-| ![볕 드는 방](gallery/sunny_room.png) | ![옥탑방](gallery/rooftop.anim.png) |
-| 볕 드는 자리는 고양이가 먼저 맡았다. | 방은 하나인데 빨래는 식구 수대로 널렸다. |
+| **Characters, animals and objects** | "Draw a grandma blowing on a fish-shaped bun as big as her face." |
+| **Sprite sheets** in four or eight directions, with idle and walk cycles | "Make a four-direction sprite sheet of a little witch, with idle and walk." |
+| **Animated loops** that tell a small story | "Draw an old man on a park bench who wraps his scarf around a snowman, then sneezes. Make it a 5-second loop." |
+| **Light and shadow** from windows, lamps, fire and the moon | "Draw a reading corner at night, lit by one small lamp." |
+| **Day to night** in a single loop, with reflections on water | "Draw a seaside village and let one day pass, from morning to night." |
+| **Weather and effects**: snow, rain, petals, embers and smoke | "Draw a food stall in a snowy alley at night, with snow falling slowly." |
+| **Layout drafts** before the real drawing | "Before you draw my potion shop, please show me three layouts." |
+| **Your own sketch or photo** as a starting point | "Here is my doodle of a snail. Please turn it into pixel art and keep my proportions." |
+| **Your game's style**, read from a screenshot | "Here is a screenshot of my game. Please draw a shopkeeper who fits in." |
+| **Timing** from a video or GIF | "Here is a short clip. Please give my slime the same bounce." |
+| **Game UI**: dialogue boxes, hearts, inventory and buttons | "Make an inventory window with eight slots and a red START button." |
+| **Sound effects and short tunes**, made in code | "Make a coin sound and soft footsteps for my game." |
+| **Export** to PNG, APNG, GIF, MP4, sprite sheets and parallax layers with JSON | "Export this background as separate layers for my game engine." |
 
-아래 두 장은 문장 하나와 이 저장소만 받은 새 에이전트가 그렸다. 그 뒤에 비슷한 색을 합치고, 그때 없어서 직접 만든 함수를 엔진의 것으로 바꾸고, 등대의 계단은 다시 그리고, 빵집의 빛은 엔진이 계산하게 고쳤다.
+The skill also looks over its own work before handing it to you. It checks for stray pixels, disconnected necks, jumpy frames, loops that don't close and snowflakes that cover a face.
 
-| 등대 | 빵집 |
+## What you can make
+
+Here are some game scenes, grouped by camera view. Every picture was drawn with dotwright, and some were refined over a few rounds of feedback. The prompt under each one is a starting point for a similar scene, so yours will have its own look.
+
+### Side view: platformers, side-scrollers, cozy sims
+
+| ![Forest trail](gallery/forest_road@2x.png) | ![Crystal cave](gallery/crystal_cave@2x.png) |
 |---|---|
-| ![등대](gallery/lighthouse@3x.png) | ![빵집](gallery/bakery@3x.png) |
-| 편지 한 통 때문에 이 절벽을 다 올라간다. | 새벽 네 시, 온 동네가 자는데 빵집만 먼저 일어나 빵을 굽는다. |
+| **Prompt:** "Draw a side-scrolling forest trail with rolling ground, lanterns and hills in the distance. Make it loop." | **Prompt:** "Draw a side view of a cave lit by blue crystals, with an old mine cart under a lantern." |
 
-반복 그림은 한 장을 다 그린 뒤에 움직인다. 버티는 순간과 튀는 순간을 가르고, 때에 이름을 붙여 대와 찌와 물결의 박자를 맞춘다.
+### Top-down: RPGs, farming, adventure
 
-![부두에서 조는 낚시꾼](gallery/pier.anim.png)
+| ![Cabin by a stream](gallery/stream_home.anim.png) | ![Lighthouse cliff](gallery/lighthouse@3x.png) |
+|---|---|
+| **Prompt:** "Draw a top-down map with a log cabin just across a small stream." | **Prompt:** "Draw a top-down sea cliff where a mail carrier climbs up to a lighthouse to deliver one letter." |
 
-"해 질 녘 부두 끝에서 낚시꾼이 꾸벅꾸벅 조는데, 하필 지금 찌가 움직인다."
+### Isometric: shops, builders, tactics
 
-![벤치에서 재채기하는 할아버지](gallery/snow_bench.anim.png)
+| ![Bakery at four in the morning](gallery/bakery@3x.png) | ![Rooftop home](gallery/rooftop.anim.png) |
+|---|---|
+| **Prompt:** "Draw an isometric bakery at four in the morning, the only place awake in town." | **Prompt:** "Draw an isometric rooftop home with one small room and laundry for the whole family." |
 
-"눈 오는 밤, 공원 벤치에 앉은 할아버지가 제 목도리를 눈사람에게 둘러 주고는 재채기를 한다."
+### Perspective: visual novels, point-and-click
 
-낮에서 밤으로 도는 그림도 만든다. 볕과 등불, 물에 비친 것, 물이 되쏜 빛이 때마다 다시 계산된다.
+| ![Sunny room](gallery/sunny_room.png) | ![Canal teahouse](gallery/canal.anim.png) |
+|---|---|
+| **Prompt:** "Draw a quiet room in perspective, where the cat has already claimed the sunny spot." | **Prompt:** "Draw a teahouse by a canal, with a boatman waiting under the bridge. Loop from morning to night." |
 
-![운하 옆 찻집의 하루](gallery/canal.anim.png)
+### Characters and UI
 
-"운하 옆 작은 찻집은 하루 종일 열려 있고, 사공은 다리 밑에서 손님을 기다린다."
+| ![Firefighter sprite sheet](gallery/firefighter.cast.anim.png) | ![Dialogue, hearts and bag](gallery/window.png) |
+|---|---|
+| **Prompt:** "Make a four-direction sprite sheet of a rookie firefighter whose helmet is far too big." | **Prompt:** "Make a dialogue box for a hungry boar, with hearts, coins and a bag." |
 
-인물 하나를 네 방향과 동작이 있는 시트로 묶는다. 부품은 손으로 찍고, 겹친 곳의 그늘과 걸음은 틀이 맡는다.
+Please note that these are scenes and sprites rather than playable games. dotwright prepares the art, and your game engine takes it from there.
 
-![헬멧이 너무 큰 신참 소방관](gallery/firefighter.cast.anim.png)
+## Why I made it
 
-"신참 소방관이 눈까지 흘러내린 헬멧 밑으로 겨우 내다보며 제 몸만 한 호스를 메고 간다." 이 네 장도 새 에이전트가 문장을 받아 그렸다. 부두는 사람의 지적을 받아 낚시꾼의 앉은 자세와 비율, 가장자리의 어둠을 다시 그렸고, 벤치는 모자 밑의 민머리를 둥글게 고쳤고, 운하는 밤 벽의 얼룩을 지웠고, 소방관은 직접 만들어 쓴 함수를 엔진의 것으로 바꿨다.
+I made dotwright for indie developers and for everyone who loves pixel art.
 
-도트 그림이나 게임 화면을 주면 그 그림의 도트 크기, 색, 테두리를 읽어 튀지 않는 새것을 그린다. 영상을 주면 언제 멈추고 무엇이 먼저 움직이는지를 읽는다.
+Even a small game needs a lot of art, and all of it has to feel like one world. Image models can capture the mood of pixel art, but the dots often drift off the grid, and the same character can look different from one frame to the next. dotwright draws in code instead. Every dot stays on the grid, your character stays the same from pose to pose, and you can open the file and change a single dot whenever you like.
 
-화풍의 기준이 되는 그림:
+Good pixel art also depends on what you leave out. That is why the skill asks your agent to choose first and draw second. I hope it helps your game look the way you imagined it.
 
-![검사와 짐승 여덟](gallery/models@6x.png)
-
-## 쓰는 법
-
-`skills/dotwright`를 에이전트의 스킬 폴더에 둔다. Claude Code라면 이렇게 한다.
+## Getting started
 
 ```bash
 git clone https://github.com/zaffre001/dotwright.git
-```
-
-```bash
 python -m pip install -r dotwright/skills/dotwright/requirements.txt
-```
-
-```bash
 mkdir -p ~/.claude/skills && ln -s "$PWD/dotwright/skills/dotwright" ~/.claude/skills/dotwright
 ```
 
-그다음부터는 "비 오는 정류장에서 우산을 나눠 쓰는 두 사람을 도트로 그려 줘"처럼 말하면 된다. 순서와 규칙은 [SKILL.md](skills/dotwright/SKILL.md)에 있다. 파이썬 3.12 이상과 numpy가 필요하고, JPEG 사진, MP4, GIF에는 ffmpeg도 쓴다.
+Once it is installed, just ask your agent:
 
-명령을 직접 부를 수도 있다.
+> **Prompt**
+> "Draw two people sharing an umbrella at a rainy bus stop, in pixel art."
 
-```bash
-cd skills/dotwright
-python -m dotwright sheet ../../works/haenyeo.py
-```
+A few things to know before you start:
 
-```bash
-python -m dotwright sketch ../../works/snail.sketch.jpg
-```
+- The guides, code comments and command output are written in Korean.
+- The built-in pixel font covers Korean, digits and capital English letters.
+- Physics and in-browser playback are not included.
 
-```bash
-python -m dotwright draw ../../works/night_stall.py
-```
+If something doesn't work as you expect, please open an issue. Feedback is always welcome.
 
-```bash
-python -m dotwright cast ../../works/firefighter.py
-```
+## License
 
-```bash
-python run_tests.py
-```
-
-## 폴더
-
-| 폴더 | 내용 |
-|---|---|
-| `skills/dotwright/dotwright` | 엔진. 찍기, 시트, 면, 시점, 빛, 움직임, 날씨, 무대, 창, 소리, 영상 |
-| `skills/dotwright/references` | 받은 그림 읽기, 인물, 움직임, 배경, 시점과 구도, 빛과 채색, 잡픽셀, 엔진 안내 |
-| `skills/dotwright/starts` | 베껴서 시작하는 첫 화면 |
-| `works` | 완성된 그림의 코드. 새로 그린 해녀, 라면, 할머니, 달팽이, 소방관, 포장마차, 부두, 벤치와 시점 장면 여섯에는 줄이기 계획(`BRIEF`)이 있다 |
-| `docs/coverage.md` | pixelcore와 기능 대조. 아직 없는 것도 적었다 |
-
-[pixelcore](https://github.com/xikhar/pixelcore)(MIT)의 생각을 참고했고 코드는 담지 않았다.
-
-## 라이선스
-
-[MIT](LICENSE)
+dotwright is released under the [MIT License](LICENSE). You are free to use, change and sell what you make with it, including in commercial games. If you share the code itself, please keep the license notice with it.

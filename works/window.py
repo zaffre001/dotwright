@@ -1,12 +1,12 @@
 """창과 가방, 대화를 한 화면에 모은 그림.
 
-    python -m dotwright sheet works/window.py
+    python -m dotwright sheet window.py
 """
 from beasts import BEASTS
 from dotwright.letters import write
 from dotwright.stamp import OUTLINE, blank, outline, paint, stamp
 from dotwright.ui import bag, dialog, hearts, tag
-from effects import draw
+from effects import draw as effect
 from swordsman import COLORS as HERO, EYES, HEAD
 
 ICONS = {
@@ -98,13 +98,13 @@ def face(who, mood="normal"):
     return canvas
 
 
-def sheet():
+def draw():
     canvas = [["#6f8f84"] * 256 for _ in range(144)]
     stamp(canvas, hearts(7, 5), 8, 8)
     stamp(canvas, tag("사과 줍기"), 8, 22)
     stamp(canvas, tag("시작하기", {"face": "#c93a44", "light": "#e87068", "dark": "#8e2436"}), 8, 48)
-    stamp(canvas, draw("coin"), 64, 5)
+    stamp(canvas, effect("coin"), 64, 5)
     write(canvas, "128", 75, 3, "#fff4d8")
     stamp(canvas, bag([(icon("sword"), 1), (icon("apple"), 3), (icon("potion"), 2), (icon("key"), 1), (icon("letter"), 1), None, None, None], picked=1), 150, 6)
     stamp(canvas, dialog(240, face("boar"), "멧돼지", "꼬르륵…\n(배가 고픈 모양이다.)"), 8, 82)
-    return canvas
+    return [canvas]

@@ -1,6 +1,6 @@
 ---
 name: dotwright
-description: 어떤 주제든, 말이든 사진이든 손그림이든 게임 화면이든 받아 이미지 모델 없이 도트 그림으로 그린다. 인물, 생물, 사물, 풍경, 방, 탑다운 지도, 아이소메트릭 건물, 반복 애니메이션, 캐릭터 시트, 게임 창과 글자. 그리기 전에 무엇을 남기고 버릴지부터 정한다. "픽셀아트로 그려 줘", "이 사진을 도트로", "내 낙서를 도트로", "도트 캐릭터", "스프라이트", "내 게임에 어울리는", "움직이는 배경", "pixel art"에 쓴다.
+description: 어떤 주제든, 말이든 사진이든 손그림이든 게임 화면이든 받아 이미지 모델 없이 도트 그림으로 그린다. 인물, 생물, 사물, 풍경, 방, 탑다운 지도, 아이소메트릭 건물, 반복 애니메이션, 캐릭터 시트, 게임 창과 글자. 그리기 전에 무엇을 남기고 버릴지부터 정한다. "픽셀아트로 그려 줘", "이 사진을 도트로", "내 낙서를 도트로", "도트 캐릭터", "스프라이트", "내 게임에 어울리는", "움직이는 배경"에 쓴다. Draws pixel art of any subject without an image model, from words, a photo, a sketch or a game screenshot. Use for "pixel art", sprites, sprite sheets, animated loops, rooms, top-down maps, isometric buildings, game UI, or matching the style of an existing game.
 ---
 
 # dotwright
