@@ -1,0 +1,35 @@
+# 데모 게임을 GitHub Pages에 올린다: https://zaffre001.github.io/dotwright/
+name: demo games
+on:
+  push:
+    branches: [main]
+    paths: ["games/**", "gallery/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: 끝까지 풀리는지 보고 모으기
+        run: |
+          for game in clocking_out mail sheep; do
+            node "games/check_$game.js"
+            install -D "games/$game.html" "site/$game.html"
+            cp "gallery/$game.anim.png" site/
+          done
+          cp games/index.html gallery/logo@6x.png site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

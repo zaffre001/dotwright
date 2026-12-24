@@ -39,7 +39,7 @@ python -m dotwright draw ../../works/particles.py
 python -m dotwright draw ../../works/trails.py
 ```
 
-데모 게임은 `games` 폴더에서 다시 묶는다. 결과는 HTML 파일 하나다.
+데모 게임은 `games` 폴더에서 다시 묶는다. 결과는 HTML 파일 하나다. `main`에 올리면 `.github/workflows/pages.yml`이 게임마다 끝까지 풀리는지 보고 [데모 페이지](https://zaffre001.github.io/dotwright/)에 올린다. 첫 페이지는 `games/index.html`이고 머리 그림은 `works/logo.py`다.
 
 ```bash
 python ../../games/clocking_out/build.py

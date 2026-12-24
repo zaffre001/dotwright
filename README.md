@@ -117,11 +117,11 @@ Here are some game scenes, grouped by camera view. Every picture was drawn with 
 
 ## Demo games
 
-These three small games show the art at work, each from a different camera view. Every picture, sound and tune in them was made with dotwright. Each game is a single HTML file, so you can download it and open it in your browser. They can be played in English or Korean, with a keyboard, a mouse or touch.
+These three small games show the art at work, each from a different camera view. Every picture, sound and tune in them was made with dotwright. You can [play them in your browser](https://zaffre001.github.io/dotwright/). They can be played in English or Korean, with a keyboard, a mouse or touch.
 
 | ![Clocking Out](gallery/clocking_out.anim.png) | ![No Address](gallery/mail.anim.png) | ![Sheep Do Not Listen](gallery/sheep.anim.png) |
 |---|---|---|
-| **[Clocking Out](games/clocking_out.html)**<br>Side view. The store has closed, and a mannequin runs home along the walls. One button is all you need. | **[No Address](games/mail.html)**<br>Top-down. A new mail carrier has letters that only say things like "To the one who is always wet." | **[Sheep Do Not Listen](games/sheep.html)**<br>Isometric. A small puzzle about sheep who have their own plans. |
+| **[Clocking Out](https://zaffre001.github.io/dotwright/clocking_out.html)**<br>Side view. The store has closed, and a mannequin runs home along the walls. One button is all you need. | **[No Address](https://zaffre001.github.io/dotwright/mail.html)**<br>Top-down. A new mail carrier has letters that only say things like "To the one who is always wet." | **[Sheep Do Not Listen](https://zaffre001.github.io/dotwright/sheep.html)**<br>Isometric. A small puzzle about sheep who have their own plans. |
 
 *Clocking Out* is an unofficial fan homage to **Nom 2 (놈투)**, the one-button mobile game that Gamevil released in 2005. It was made out of affection for a game that is hard to find today. All rights to the original game, its name and its characters belong to their owner, Com2uS Holdings (formerly Gamevil). This project is not affiliated with or endorsed by the company, and it does not include any art, music, levels or code from the original.
 
