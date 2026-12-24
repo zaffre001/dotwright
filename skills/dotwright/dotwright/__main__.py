@@ -5,6 +5,7 @@
     python -m dotwright match 화면.png            도트 그림이나 게임 화면에서 도트 크기, 색, 테두리를 읽는다. 그 화풍에 맞춰 새것을 그릴 때
     python -m dotwright clip 영상.mp4             영상이나 GIF에서 멈춤, 빠르기, 되풀이를 읽고 중요한 순간을 한 장에 늘어놓는다
     python -m dotwright sheet 그림.py             찍은 그림(draw()가 있는 파일)을 원래 크기, 확대, 실루엣으로 한 장에. 걸린 것도 알려 준다
+    python -m dotwright style 이름                저장한 그림체의 지시서와 표본. --add 그림들이면 표본을 재서 그림체를 만들고, --ask "누구"면 새 캐릭터 지시서를 쓴다
     python -m dotwright cast 인물.py              부품으로 나눈 인물의 방향과 동작을 시트 한 장으로 묶고, 튀는 장을 찾는다
     python -m dotwright layouts 배치.py           장면의 배치 후보(LAYOUTS)를 상자로만 놓고 견준다. 방, 지도, 건물을 그리기 전에
     python -m dotwright draw 장면.py --time 1.5   장면(LOOP와 build(clock)이 있는 파일)의 1.5초 순간
@@ -21,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import bundle, film, motion, plan, png, reference, sheets, stamp, style, twins
+from . import bundle, film, house, motion, plan, png, reference, sheets, stamp, style, twins
 from . import sketch as sketches
 from .clock import Clock
 from .look import bare, compare, gaze, loose, look, spread
@@ -142,6 +143,34 @@ def given(module, file):
     return source, reference.load(file.resolve().parent / source["path"], source.get("box"))
 
 
+def guise(args):
+    pictures = {}
+    for path in args.add or ():
+        if path.suffix == ".py":
+            drawn = runpy.run_path(str(path))["draw"]()
+            pictures.update({path.stem if len(drawn) == 1 else f"{path.stem}_{k}": house.cut(stamp.pixels(c)) for k, c in enumerate(drawn)})
+        else:
+            pictures[path.stem] = house.cut(reference.load(path), args.box)
+    if pictures:
+        known = house.names()
+        folder = house.find(args.name) if args.name in known or (args.name / Path("style.json")).exists() else args.name if len(args.name.parts) > 1 else Path("styles") / args.name
+        if (folder / "style.json").exists() and args.kind in house.load(folder)["kinds"]:  # 표본이 될 그림도 먼저 견준다
+            for name, image in pictures.items():
+                for line in house.check(image, house.load(folder), args.kind):
+                    print(f"  벗어남: {name}. {line}")
+        house.add(folder, pictures, args.kind)
+    else:
+        folder = house.find(args.name)
+    data = house.load(folder)
+    kind = args.kind if args.kind in data["kinds"] else next(iter(data["kinds"]))
+    print(house.order(data, folder, args.ask, kind))
+    for line in house.blanks(data):
+        print(f"\n비어 있습니다: {folder / 'style.json'}의 {line}")
+    target = args.out / f"{folder.name}.samples.png"
+    png.write(target, house.row([image for *_, image in house.samples(folder)], args.scale))
+    print(f"\n표본을 한 줄로 세운 그림입니다. 눈으로 확인하세요: {target}")
+
+
 def sheet(args):
     module = runpy.run_path(str(args.file))
     canvases, brief = module["draw"](), module.get("BRIEF")
@@ -176,6 +205,15 @@ def sheet(args):
             png.write(args.out / f"{args.file.stem}.match.close.png", style.close_up(placed[-1], canvases[-1], *want["at"]))
             png.write(args.out / f"{args.file.stem}.match.png", np.concatenate(placed, 0), max(round(960 / placed[0].shape[1]), 1))
             print(f"참고 화면에 놓아 본 그림입니다. 새것만 튀면 화풍이 다른 것입니다: {args.out / args.file.stem}.match.png, 둘레를 키운 것은 .match.close.png")
+    if module.get("STYLE"):
+        folder, kind = house.find(module["STYLE"], args.file.resolve().parent), module.get("KIND", "사람")
+        data, drawn = house.load(folder), [house.cut(stamp.pixels(canvas)) for canvas in canvases]
+        for k, image in enumerate(drawn):
+            for line in house.check(image, data, kind):
+                print(f"  걸림: 그림체{f' {k}' if len(drawn) > 1 else ''}.", line)
+        target = args.out / f"{args.file.stem}.style.png"
+        png.write(target, house.row([*(image for *_, image in house.samples(folder, kind if kind in data["kinds"] else None)), *drawn], args.scale, mark=len(drawn)))
+        print(f"표본 옆에 세워 본 그림입니다. 밑줄 친 새것만 튀면 그림체가 다른 것입니다: {target}")
     if "SEATED" in module:
         for line in sheets.seated(module["SEATED"]):
             print("  걸림: 앉은 몸.", line)
@@ -273,6 +311,15 @@ def main():
         sub.add_argument("--box", type=lambda v: tuple(map(float, v.split(","))), help="쓸 부분만. 왼쪽,위,오른쪽,아래를 0~1로")
         if run is sketch:
             sub.add_argument("--close", type=float, default=1.0, help="끊긴 선을 이어 줄 거리(도트)")
+    sub = kinds.add_parser("style")
+    sub.set_defaults(run=guise)
+    sub.add_argument("name", type=Path, help="그림체의 이름이나 폴더")
+    sub.add_argument("--add", type=Path, nargs="+", help="표본으로 더할 그림이나 그림 파일(.py)")
+    sub.add_argument("--box", type=lambda v: tuple(map(float, v.split(","))), help="그림에서 인물 하나의 자리. 왼쪽,위,오른쪽,아래를 0~1로")
+    sub.add_argument("--kind", default="사람", help="표본의 갈래. 사람, 짐승처럼 비율이 다른 것을 나눈다 (기본 사람)")
+    sub.add_argument("--ask", default="", help="새로 그릴 캐릭터. 지시서의 제목에 들어간다")
+    sub.add_argument("--scale", type=int, default=6, help="확대 배율")
+    sub.add_argument("--out", type=Path, default=Path("out"), help="저장할 폴더 (기본 out)")
     for run, scale in ((cast, 4), (sheet, 8), (layouts, 2), (draw, 3)):
         sub = kinds.add_parser(run.__name__)
         sub.set_defaults(run=run)
@@ -289,7 +336,8 @@ def main():
     sub.add_argument("--film", type=lambda v: [one for one in v.split(",") if one in ("mp4", "gif")] or parser.error("--film은 mp4, gif, mp4,gif 가운데 하나입니다"), help="APNG 대신 만들 영상. mp4,gif로 둘 다")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    sys.path.insert(0, str(args.file.resolve().parent))
+    if "file" in args:
+        sys.path.insert(0, str(args.file.resolve().parent))
     args.run(args)
 
 
