@@ -36,6 +36,24 @@ rings(water, 184, 124, "#f4d8d0", born=BITE, life=1.0)     # 그때 한 번 태�
 t = clock.within(POP, POP + 0.3)                           # 0에서 1로 가는 값. 그 밖의 때에는 None
 ```
 
+## 파티클
+
+터지고, 튀고, 날리는 것은 조각의 **나이**를 찍는다. 태어날 때의 그림부터 사라질 때의 그림까지 셋이나 넷을 글자로 찍으면 `Burst`가 흩고, 나이에 맞춰 바꾼다. 도트를 줄이거나 흐리게 하지 않는다.
+
+```python
+SPARK = ("yy\nyy", "oo\noo", "o")                          # 큰 것에서 작은 것으로
+HIT = Effect((Flip(("..y..\n..y..\nyywyy\n..y..\n..y..",), 0.08),            # 번쩍 한 장
+              Burst(SPARK, count=9, speed=(40, 90), pull=160, seed=3)), {"y": "#ffe08a", "o": "#e8742c", "w": "#ffffff"})
+HIT.show(stage, 120, 80, clock.time - 1.5)                  # 장면의 act()에서. 1.5초에 터진다
+frames, origin = HIT.frames(12)                             # 게임에 넣을 낱장들과 터진 자리
+```
+
+- **한 효과에 겹은 셋까지다.** 번쩍임 한 장, 큰 조각 몇 개, 작은 부스러기. 조각을 늘리기보다 크기를 가른다.
+- **힘의 까닭을 `drag`와 `pull`로 말한다.** 폭발은 `drag`를 크게 해서 확 퍼졌다가 서고, 물과 동전은 `pull`로 떨어진다. 연기와 불씨는 `pull`이 음수라 떠오른다.
+- **단단한 것에만 테두리를 두른다.** 동전과 돌은 `edge=True`, 불, 물, 빛은 색만 쓴다.
+- **색만 바꾸면 다른 효과가 된다.** `HIT.tinted(y="#c8ecff", o="#4c98d8")`는 얼음이다.
+- 같은 `seed`면 늘 같은 자리로 날아간다. 뭉쳐 보이면 `seed`부터 바꾼다.
+
 ## 부품
 
 `from dotwright import *`로 다 들어온다. `Brief`, `OUTLINE`, `sheets`와 도장 함수 `blank` `paint` `outline` `still` `stroke` `tilt`도 함께 들어온다.

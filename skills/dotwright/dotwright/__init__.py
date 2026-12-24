@@ -18,5 +18,6 @@ from .weather import embers, petals, rain, snow, wisp
 from .hang import banner, rope
 from .life import bob, cloud, flicker, flock, glitter, pendulum, rings, swell, swing
 from .brief import Brief
+from .particles import Burst, Effect, Flip
 from .stamp import OUTLINE, blank, outline, paint, still, stroke, tilt, lean
 from . import sheets
