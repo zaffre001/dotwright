@@ -1,8 +1,8 @@
-"""작은 검사 캐릭터. 도트를 글자로 하나씩 직접 찍는다. 실행하면 표정마다 PNG 한 장과, 모두 모아 8배로 키운 미리보기를 옆에 저장한다."""
-import sys
-from pathlib import Path
+"""작은 검사 캐릭터. 도트를 글자로 하나씩 직접 찍는다. 표정은 EYES에 더한다.
 
-from dotwright.stamp import OUTLINE, outline, paint, save, side_by_side
+    python -m dotwright sheet swordsman.py
+"""
+from dotwright.stamp import OUTLINE, outline, paint
 
 COLORS = {
     "h": "#2b3a78", "H": "#4563b4", "i": "#7fa4e4",  # 머리카락: 그늘, 기본, 윤기
@@ -108,9 +108,5 @@ def figure(mood="normal"):
     return canvas
 
 
-if __name__ == "__main__":
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent
-    figures = {mood: figure(mood) for mood in EYES}
-    for mood, canvas in figures.items():
-        save(out / f"swordsman_{mood}.png", canvas)
-    save(out / "swordsman@8x.png", side_by_side(list(figures.values())), 8)
+def draw():
+    return [figure(mood) for mood in EYES]

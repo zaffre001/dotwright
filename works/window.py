@@ -6,7 +6,7 @@ from beasts import BEASTS
 from dotwright.letters import write
 from dotwright.stamp import OUTLINE, blank, outline, paint, stamp
 from dotwright.ui import bag, dialog, hearts, tag
-from effects import draw as effect
+from effects import effect
 from swordsman import COLORS as HERO, EYES, HEAD
 
 ICONS = {

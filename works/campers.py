@@ -1,12 +1,11 @@
 """모닥불 곁에서 쉬는 자세들. 도트를 글자로 하나씩 찍는다. 색과 얼굴은 swordsman.py와 beasts.py를 그대로 쓰고 몸짓만 새로 찍는다.
 
 자세마다 한 문장으로 줄인 뒤 그 문장에 없는 것은 그리지 않았다. 잠든 짐승에게는 다리가 없다.
-"""
-import sys
-from pathlib import Path
 
+    python -m dotwright sheet campers.py
+"""
 from beasts import BEASTS
-from dotwright.stamp import OUTLINE, outline, paint, save, side_by_side
+from dotwright.stamp import OUTLINE, outline, paint
 from swordsman import COLORS, HEAD
 
 FIRE = {"L": "#5a3426", "l": "#8a5636", "r": "#d8452c", "o": "#ff9038", "y": "#ffd868", "w": "#fff6c8"}
@@ -275,7 +274,5 @@ def still(art, colors, edge=True):
     return canvas
 
 
-if __name__ == "__main__":
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent
-    row = [napper(), *(pose(name) for name in ("bear", "boar", "cat", "fox", "sheep", "capybara", "mossback"))]
-    save(out / "campers@8x.png", side_by_side(row, gap=3), 8)
+def draw():
+    return [napper(), *(pose(name) for name in ("bear", "boar", "cat", "fox", "sheep", "capybara", "mossback"))]

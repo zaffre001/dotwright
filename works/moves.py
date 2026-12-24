@@ -1,14 +1,10 @@
 """검사의 동작과 시점. 머리, 눈, 색은 swordsman.py의 것을 그대로 쓰고 몸짓만 새로 찍는다.
 
-    python moves.py [저장할 폴더]
+    python -m dotwright sheet moves.py --scale 4
 """
-import sys
-from pathlib import Path
-
 from beasts import BEASTS, beast
-from dotwright.stamp import OUTLINE, outline, paint, save, side_by_side
-from dotwright.stamp import stamp
-from effects import draw
+from dotwright.stamp import OUTLINE, outline, paint, side_by_side, stamp
+from effects import effect
 from swordsman import COLORS, EYES, HEAD, SWORD, TAIL
 
 COLORS = {**COLORS, "w": "#ffffff"}
@@ -336,7 +332,7 @@ def pose(eyes="normal", tail="rest", tail_at=(0, 0), arm="down", grip=(0, 0), sw
         put(*hand, shift(body, grip))
     outline(canvas)
     for name, k, x, y in effects:
-        stamp(canvas, draw(name, k), x + LEFT, y + TOP)
+        stamp(canvas, effect(name, k), x + LEFT, y + TOP)
     return canvas
 
 
@@ -412,8 +408,6 @@ def cut(canvases):
     return [[row[min(xs):max(xs) + 1] for row in c[min(ys):max(ys) + 1]] for c in canvases]
 
 
-if __name__ == "__main__":
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent
-    rows = [side_by_side(cut(frames), gap=3) for _, frames in MOVES.values()] + [side_by_side(cut([pose(), view("side"), view("back")]), gap=3)]
-    wide = max(len(row[0]) for row in rows)
-    save(out / "moves@4x.png", [line + [None] * (wide - len(line)) for row in rows for line in row + [[]] * 4], 4)
+def draw():
+    """동작마다 모든 장을 한 줄로. 마지막 줄은 앞, 옆, 뒤다."""
+    return [side_by_side(cut(frames), gap=3) for frames in (*(frames for _, frames in MOVES.values()), [pose(), view("side"), view("back")])]

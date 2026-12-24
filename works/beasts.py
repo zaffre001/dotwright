@@ -1,8 +1,10 @@
-"""네발짐승들. 도트를 글자로 하나씩 직접 찍는다. 실행하면 마리마다 PNG 한 장과, 모두 모아 8배로 키운 미리보기를 옆에 저장한다."""
-import sys
-from pathlib import Path
+"""네발짐승들. 도트를 글자로 하나씩 직접 찍는다.
 
-from dotwright.stamp import OUTLINE, outline, paint, save, side_by_side
+    python -m dotwright sheet beasts.py
+
+BEASTS에 더하면 걷기(moves.py의 trot)도 저절로 생긴다. 맨 아랫줄에는 서로 떨어진 다리 넷만 놓는다.
+"""
+from dotwright.stamp import OUTLINE, outline, paint
 
 # 이름: (색, 도트). e는 눈이다.
 BEASTS = {
@@ -164,9 +166,5 @@ def beast(name):
     return canvas
 
 
-if __name__ == "__main__":
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent
-    beasts = {name: beast(name) for name in BEASTS}
-    for name, canvas in beasts.items():
-        save(out / f"{name}.png", canvas)
-    save(out / "beasts@8x.png", side_by_side(list(beasts.values()), gap=3), 8)
+def draw():
+    return [beast(name) for name in BEASTS]

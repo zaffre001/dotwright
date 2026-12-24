@@ -1,4 +1,6 @@
 """줄이기 계획, 검사, 무대, 새로 지은 재질과 날씨."""
+import inspect
+import runpy
 import shutil
 import subprocess
 import sys
@@ -278,3 +280,16 @@ class StartTests(unittest.TestCase):
             for args in (("sheet", starts / "figure.py"), ("draw", starts / "scene.py", "--time", "0")):
                 subprocess.run([sys.executable, "-m", "dotwright", *map(str, args), "--out", out], check=True, capture_output=True, cwd=Path(__file__).resolve().parents[1])
             self.assertTrue({"figure.png", "figure.sheet.png", "scene.png"} <= {p.name for p in Path(out).iterdir()})
+
+    def test_every_example_opens_with_a_command(self):
+        """본보기를 열어 보는 것이 배우는 첫걸음이다. cast, draw, sheet 가운데 하나로 열려야 한다."""
+        for path in sorted(WORKS.glob("*.py")):
+            with self.subTest(path.name):
+                module = runpy.run_path(str(path))
+                if "CAST" in module or "build" in module:
+                    continue
+                self.assertIn("draw", module)
+                self.assertEqual([p.name for p in inspect.signature(module["draw"]).parameters.values() if p.default is p.empty], [])
+        for name in ("beasts", "campers", "effects", "moves", "swordsman"):
+            with self.subTest(name):
+                self.assertTrue(all(any(any(row) for row in canvas) for canvas in runpy.run_path(str(WORKS / f"{name}.py"))["draw"]()))

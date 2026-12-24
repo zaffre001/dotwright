@@ -1,11 +1,8 @@
 """효과와 감정 기호. 그림마다 두세 장이면 된다. 움직임은 그림 수가 아니라 크기와 자리가 바뀌는 것으로 보인다.
 
-    python effects.py [저장할 폴더]
+    python -m dotwright sheet effects.py
 """
-import sys
-from pathlib import Path
-
-from dotwright.stamp import OUTLINE, outline, paint, save, side_by_side
+from dotwright.stamp import OUTLINE, outline, paint
 
 COLORS = {
     "e": OUTLINE, "w": "#ffffff", "C": "#dcebf4", "c": "#8fa6bc",       # 테두리, 흰빛, 칼빛
@@ -174,7 +171,7 @@ wCBBBbb
 }
 
 
-def draw(name, k=0):
+def effect(name, k=0):
     """효과 name의 k번째 그림. 테두리를 두를 것에는 두른다."""
     lined = name in LINED
     art = (LINED if lined else BARE)[name][k].strip("\n").split("\n")
@@ -185,6 +182,5 @@ def draw(name, k=0):
     return canvas
 
 
-if __name__ == "__main__":
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent
-    save(out / "effects@8x.png", side_by_side([draw(n, k) for kind in (BARE, LINED) for n, arts in kind.items() for k in range(len(arts))], gap=4), 8)
+def draw():
+    return [effect(name, k) for kind in (BARE, LINED) for name, arts in kind.items() for k in range(len(arts))]
