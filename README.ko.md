@@ -138,6 +138,15 @@ dotwright는 함께 움직이는 두 부분으로 되어 있습니다.
 ## 시작하기
 
 ```bash
+npx skills add zaffre001/dotwright -g -y
+python -m pip install "numpy>=2.5,<3"
+```
+
+첫 줄은 Claude Code와 `~/.agents/skills`를 읽는 다른 에이전트에 스킬을 설치합니다. Node.js 22.20 이상이 필요하고, 그림은 파이썬 3.12 이상에서 그립니다. pip이 시스템 파이썬이라며 설치를 거절하면, 에이전트에게 가상 환경을 만들어 달라고 말씀하시면 됩니다.
+
+`works/`의 완성된 예제까지 함께 받으시려면 저장소를 내려받아 연결해 주세요.
+
+```bash
 git clone https://github.com/zaffre001/dotwright.git
 python -m pip install -r dotwright/skills/dotwright/requirements.txt
 mkdir -p ~/.claude/skills && ln -s "$PWD/dotwright/skills/dotwright" ~/.claude/skills/dotwright

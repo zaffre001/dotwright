@@ -50,7 +50,7 @@ frames, origin = HIT.frames(12)                             # 게임에 넣을 �
 
 ### 지나간 자리: 검궤적, 트레일, 바람
 
-흩어지는 것은 `Burst`, **지나간 자리**는 `Trail`이다. 길 하나를 주면 머리가 달리고 꼬리가 뒤늦게 사라진다. 예제는 [works/trails.py](../../../works/trails.py)에 여덟 가지가 있다.
+흩어지는 것은 `Burst`, **지나간 자리**는 `Trail`이다. 길 하나를 주면 머리가 달리고 꼬리가 뒤늦게 사라진다. 예제는 [works/trails.py](https://github.com/zaffre001/dotwright/blob/main/works/trails.py)에 여덟 가지가 있다.
 
 ```python
 CUT = Effect((Trail(arc(27, 130, -56), arc(8, 130, -56), "wbB", time=0.12, keep=0.3,      # 칼끝의 길, 칼자루 쪽의 길

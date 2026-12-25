@@ -138,6 +138,15 @@ Good pixel art also depends on what you leave out. That is why the skill asks yo
 ## Getting started
 
 ```bash
+npx skills add zaffre001/dotwright -g -y
+python -m pip install "numpy>=2.5,<3"
+```
+
+The first line installs the skill for Claude Code and for other agents that read `~/.agents/skills`. It needs Node.js 22.20 or later, and the drawing itself runs on Python 3.12 or later. If pip refuses because your system manages Python, ask your agent to set up a virtual environment.
+
+If you'd also like the finished examples in `works/`, clone the repository and link it instead.
+
+```bash
 git clone https://github.com/zaffre001/dotwright.git
 python -m pip install -r dotwright/skills/dotwright/requirements.txt
 mkdir -p ~/.claude/skills && ln -s "$PWD/dotwright/skills/dotwright" ~/.claude/skills/dotwright
